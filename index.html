@@ -103,6 +103,21 @@
     z-index:0;
   }
 
+  /* Interactive Day / Night Cyber Network Mesh Canvas */
+  #bgNetworkCanvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.92;
+  }
+  main, footer{
+    position:relative;
+    z-index:1;
+  }
+
   .wrap{
     max-width:var(--container);
     margin:0 auto;
@@ -1524,6 +1539,7 @@
 </script>
 </head>
 <body>
+<canvas id="bgNetworkCanvas" aria-hidden="true"></canvas>
 
 <header>
   <nav class="wrap nav">
@@ -3424,6 +3440,278 @@
     scheduleRoam();
     scheduleIdleBodyMove();
     resetIdleTimer();
+  })();
+
+  // ============================================
+  // DAY / NIGHT INTERACTIVE CYBER NETWORK MESH
+  // ============================================
+  (function initNetworkMesh(){
+    const canvas = document.getElementById('bgNetworkCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const root = document.documentElement;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const palettes = {
+      dark: {
+        nodeColors: ['rgba(51, 214, 166, 0.72)', 'rgba(56, 189, 248, 0.68)', 'rgba(240, 169, 62, 0.62)'],
+        nodeGlow: 'rgba(51, 214, 166, 0.35)',
+        lineRGB: [51, 214, 166],
+        altLineRGB: [56, 189, 248],
+        lineAlpha: 0.20,
+        cursorLineAlpha: 0.42,
+        cursorGlowInner: 'rgba(51, 214, 166, 0.10)',
+        cursorGlowOuter: 'rgba(56, 189, 248, 0)',
+        packetColor: 'rgba(51, 214, 166, 0.92)',
+        pingColor: [56, 189, 248]
+      },
+      light: {
+        nodeColors: ['rgba(20, 130, 98, 0.56)', 'rgba(2, 132, 199, 0.52)', 'rgba(217, 119, 6, 0.48)'],
+        nodeGlow: 'rgba(31, 143, 108, 0.18)',
+        lineRGB: [31, 143, 108],
+        altLineRGB: [2, 132, 199],
+        lineAlpha: 0.16,
+        cursorLineAlpha: 0.34,
+        cursorGlowInner: 'rgba(31, 143, 108, 0.08)',
+        cursorGlowOuter: 'rgba(2, 132, 199, 0)',
+        packetColor: 'rgba(2, 132, 199, 0.85)',
+        pingColor: [31, 143, 108]
+      }
+    };
+
+    let currentTheme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    let width = 0, height = 0, dpr = 1;
+    let nodes = [];
+    let packets = [];
+    let pings = [];
+    let rafId = null;
+    const pointer = { x: -9999, y: -9999, active: false };
+    let lastScrollY = window.scrollY;
+    let scrollVelocity = 0;
+
+    function createNodes() {
+      const area = width * height;
+      const targetCount = Math.max(28, Math.min(90, Math.round(area / 19500)));
+      nodes = [];
+      for (let i = 0; i < targetCount; i++) {
+        const speed = 0.22 + Math.random() * 0.38;
+        const angle = Math.random() * Math.PI * 2;
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 1.5 + Math.random() * 2.1,
+          colorIdx: i % 9 === 0 ? 2 : (i % 3 === 0 ? 1 : 0),
+          depth: 0.5 + Math.random() * 0.7,
+          pulseOffset: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createNodes();
+      if (reducedMotion) renderFrame(0);
+    }
+
+    function spawnPacket(a, b) {
+      if (packets.length >= 14) return;
+      packets.push({ a, b, t: 0, speed: 0.015 + Math.random() * 0.018 });
+    }
+
+    function renderFrame(timeMs) {
+      const pal = palettes[currentTheme];
+      ctx.clearRect(0, 0, width, height);
+
+      // Soft pointer spotlight synced to Day/Night palette
+      if (pointer.active) {
+        const grad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 210);
+        grad.addColorStop(0, pal.cursorGlowInner);
+        grad.addColorStop(1, pal.cursorGlowOuter);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, 210, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const linkDist = width < 640 ? 115 : 155;
+      const cursorDist = 175;
+      scrollVelocity *= 0.88;
+
+      if (!reducedMotion) {
+        for (const n of nodes) {
+          n.x += n.vx;
+          n.y += n.vy - scrollVelocity * 0.035 * n.depth;
+
+          if (pointer.active) {
+            const dx = pointer.x - n.x;
+            const dy = pointer.y - n.y;
+            const d = Math.hypot(dx, dy);
+            if (d > 28 && d < cursorDist) {
+              // Gentle magnetic pull toward cursor
+              n.x += (dx / d) * 0.16;
+              n.y += (dy / d) * 0.16;
+            }
+          }
+
+          if (n.x < -20) n.x = width + 20;
+          else if (n.x > width + 20) n.x = -20;
+          if (n.y < -20) n.y = height + 20;
+          else if (n.y > height + 20) n.y = -20;
+        }
+      }
+
+      // Draw mesh connections
+      ctx.lineWidth = 1;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < linkDist) {
+            const strength = 1 - dist / linkDist;
+            const rgb = (i + j) % 3 === 0 ? pal.altLineRGB : pal.lineRGB;
+            ctx.strokeStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${(strength * pal.lineAlpha).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+
+            if (!reducedMotion && Math.random() < 0.0007) {
+              spawnPacket(a, b);
+            }
+          }
+        }
+
+        // Connect nearby nodes to cursor
+        if (pointer.active) {
+          const dx = a.x - pointer.x;
+          const dy = a.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < cursorDist) {
+            const strength = 1 - dist / cursorDist;
+            const rgb = pal.altLineRGB;
+            ctx.strokeStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${(strength * pal.cursorLineAlpha).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw traveling telemetry packets along edges
+      if (!reducedMotion) {
+        ctx.fillStyle = pal.packetColor;
+        for (let i = packets.length - 1; i >= 0; i--) {
+          const p = packets[i];
+          p.t += p.speed;
+          const dist = Math.hypot(p.a.x - p.b.x, p.a.y - p.b.y);
+          if (p.t >= 1 || dist > linkDist * 1.25) {
+            packets.splice(i, 1);
+            continue;
+          }
+          const px = p.a.x + (p.b.x - p.a.x) * p.t;
+          const py = p.a.y + (p.b.y - p.a.y) * p.t;
+          ctx.beginPath();
+          ctx.arc(px, py, 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Draw nodes
+      for (const n of nodes) {
+        const pulse = reducedMotion ? 1 : 0.85 + 0.25 * Math.sin(timeMs * 0.002 + n.pulseOffset);
+        ctx.fillStyle = pal.nodeColors[n.colorIdx];
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r * pulse, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw subtle click ping rings
+      if (!reducedMotion) {
+        for (let i = pings.length - 1; i >= 0; i--) {
+          const ping = pings[i];
+          ping.r += 2.6;
+          ping.alpha *= 0.94;
+          if (ping.alpha < 0.02 || ping.r > 130) {
+            pings.splice(i, 1);
+            continue;
+          }
+          const rgb = pal.pingColor;
+          ctx.strokeStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${ping.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(ping.x, ping.y, ping.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+    }
+
+    function loop(timeMs) {
+      renderFrame(timeMs);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function start() {
+      if (reducedMotion) {
+        renderFrame(0);
+        return;
+      }
+      if (!rafId) rafId = requestAnimationFrame(loop);
+    }
+
+    function stop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    // Sync seamlessly when user toggles Day / Night mode
+    const themeObserver = new MutationObserver(() => {
+      currentTheme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      if (reducedMotion) renderFrame(0);
+    });
+    themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+    }, { passive: true });
+    window.addEventListener('pointerleave', () => {
+      pointer.active = false;
+    });
+    window.addEventListener('click', (e) => {
+      if (reducedMotion) return;
+      pings.push({ x: e.clientX, y: e.clientY, r: 8, alpha: currentTheme === 'light' ? 0.34 : 0.45 });
+    }, { passive: true });
+    window.addEventListener('scroll', () => {
+      const curY = window.scrollY;
+      scrollVelocity = Math.max(-45, Math.min(45, curY - lastScrollY));
+      lastScrollY = curY;
+    }, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    resize();
+    start();
   })();
 </script>
 
