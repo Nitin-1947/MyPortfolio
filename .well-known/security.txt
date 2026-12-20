@@ -1,0 +1,4 @@
+Contact: mailto:raghuwanshi74891@gmail.com
+Expires: 2027-11-30T23:59:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://YOUR-DOMAIN/.well-known/security.txt
