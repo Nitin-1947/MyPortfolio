@@ -136,10 +136,10 @@
     letter-spacing:-0.01em;
   }
 
-  section{ position:relative; z-index:1; padding:120px 0; }
-  @media (max-width:720px){ section{ padding:84px 0; } }
+  section{ position:relative; z-index:1; padding:64px 0; }
+  @media (max-width:720px){ section{ padding:48px 0; } }
 
-  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head{ max-width:640px; margin-bottom:36px; }
   .section-head h2{
     font-family:var(--font-display);
     font-size:clamp(44px, 6.6vw, 82px);
@@ -300,7 +300,7 @@
      HERO
      ============================================ */
   .hero{
-    padding:200px 0 140px;
+    padding:136px 0 76px;
     position:relative;
     z-index:1;
   }
@@ -965,6 +965,7 @@
         <p class="lead">Passionate about cybersecurity, cloud security and innovative digital solutions — learning by breaking things down, then building them back up more secure.</p>
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="assets/Nitin_Resume.pdf" download="Nitin_Singh_Raghuwanshi_Resume.pdf" class="btn btn-ghost">Download Resume ↓</a>
           <a href="#contact" class="btn btn-ghost">Contact Me</a>
         </div>
         <div class="hero-socials">
@@ -1546,57 +1547,79 @@
 
         <article class="project-card reveal">
           <div class="project-meta">
-            <div class="project-file">FILE_01 // GENAI</div>
-            <span class="badge badge-build">In Development</span>
+            <div class="project-file">FILE_01 // COMPLIANCE · AI</div>
+            <span class="badge badge-live">Security Tool</span>
           </div>
           <div class="project-body">
-            <h3>AI Recipe Maker Agent</h3>
-            <div class="project-role">My Role — <b>Designed and built the full application</b>, including frontend, backend, AI integration, image processing and the recipe generation workflow.</div>
-            <p>An AI-powered recipe generation application that creates personalized recipes based on ingredients entered by the user or extracted from uploaded food images. It leverages Generative AI to produce detailed cooking instructions, ingredient lists, and an AI-generated image of the final dish for an interactive cooking experience.</p>
+            <h3>NetSentinel — Network Configuration Compliance Analyzer</h3>
+            <div class="project-role">Focus — <b>Multi-Vendor Network Security &amp; Risk Prioritization</b></div>
+            <p>NetSentinel is an AI-assisted network configuration compliance analyzer for Cisco IOS, Fortinet FortiOS, and Juniper JunOS. It accepts raw device configuration text, normalizes vendor-specific settings, evaluates security controls with risk-weighted prioritization, highlights cross-device drift, and gives operators a safety-checked remediation workflow instead of a bare fix command.</p>
             <ul class="project-outcomes">
-              <li>Generated customized recipes from text or image inputs</li>
-              <li>Produced AI-generated images of the suggested dishes</li>
-              <li>Demonstrated the practical application of multimodal AI in everyday use cases</li>
+              <li>Normalizes vendor-specific settings across Cisco IOS, Fortinet FortiOS, and Juniper JunOS</li>
+              <li>Evaluates security controls with risk-weighted prioritization and detects cross-device drift</li>
+              <li>Provides a safety-checked remediation workflow instead of bare fix commands</li>
             </ul>
             <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Flask</span>
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">Generative AI</span>
-              <span class="tag">Image Processing</span>
+              <span class="tag">Cisco IOS</span>
+              <span class="tag">Fortinet FortiOS</span>
+              <span class="tag">Juniper JunOS</span>
+              <span class="tag">Compliance</span>
+              <span class="tag">Risk Scoring</span>
+              <span class="tag">AI</span>
             </div>
           </div>
         </article>
 
         <article class="project-card reveal">
           <div class="project-meta">
-            <div class="project-file">FILE_02 // SECURITY</div>
+            <div class="project-file">FILE_02 // THREAT DETECTION · ML</div>
             <span class="badge badge-live">Live Demo</span>
           </div>
           <div class="project-body">
-            <h3>PhishGuard — AI Phishing Email Detector</h3>
-            <div class="project-role">My Role — <b>Developed the entire project</b>, including the UI, AI-based email analysis pipeline, OCR integration for image inputs, and the phishing risk scoring system.</div>
-            <p>PhishGuard is an AI-powered phishing email detection tool that analyzes emails provided as text or images and evaluates their likelihood of being phishing attempts. It flags suspicious indicators such as malicious links, urgency, spoofed domains and deceptive language, then assigns a risk score with a detailed security assessment.</p>
+            <h3>PhishGuard — Intelligent Email Phishing Detection Platform</h3>
+            <div class="project-role">Focus — <b>Machine Learning &amp; Rule-Based Threat Analysis</b></div>
+            <p>An intelligent email phishing detection platform built with Flask and Python. It analyzes email headers, URLs, attachments, and message content using machine learning and security rules to detect phishing attempts and generate comprehensive threat reports.</p>
             <ul class="project-outcomes">
-              <li>Supports both text and image-based email analysis</li>
-              <li>Generates phishing risk scores with detailed explanations</li>
-              <li>Helps users quickly identify potentially malicious emails</li>
+              <li>Analyzes email headers, URLs, attachments, and message content</li>
+              <li>Combines machine learning with security rules to detect phishing attempts</li>
+              <li>Generates comprehensive threat reports with detailed risk indicators</li>
             </ul>
             <div class="project-tags">
               <span class="tag">Python</span>
               <span class="tag">Flask</span>
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">OCR</span>
-              <span class="tag">Generative AI</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Security Rules</span>
+              <span class="tag">Threat Reports</span>
             </div>
             <div class="project-footer">
               <a href="https://phish-guard--raghuwanshi7489.replit.app/" target="_blank" rel="noopener" class="btn btn-primary">
                 Launch Live Demo
               </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-meta">
+            <div class="project-file">FILE_03 // FULL-STACK · AI</div>
+            <span class="badge badge-build">Full-Stack · AI</span>
+          </div>
+          <div class="project-body">
+            <h3>MediShop Connect — Medical Shop Management &amp; Smart Billing</h3>
+            <div class="project-role">Focus — <b>Mobile, Backend API &amp; OCR-Assisted Workflows</b></div>
+            <p>AI-powered medical shop management, medicine discovery, and smart billing platform. Supports medical-shop profiles, medicine inventory with batch and expiry details, shop/medicine discovery, and photo-based billing. Uses OCR/vision and fuzzy inventory matching to prepare draft bills for shop-owner review.</p>
+            <ul class="project-outcomes">
+              <li>Manages medical-shop profiles and medicine inventory with batch and expiry details</li>
+              <li>Supports shop/medicine discovery and photo-based billing</li>
+              <li>Uses OCR/vision with fuzzy inventory matching to prepare draft bills for shop-owner review</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tag">React Native / Expo</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Python</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">OCR / Vision</span>
             </div>
           </div>
         </article>
@@ -1697,6 +1720,7 @@
             Email Me Directly
           </a>
           <div class="contact-cta-secondary">
+            <a href="assets/Nitin_Resume.pdf" download="Nitin_Singh_Raghuwanshi_Resume.pdf" class="btn btn-ghost">Download Resume ↓</a>
             <a href="https://www.linkedin.com/in/nitin-raghuwanshi-8b967a33b" target="_blank" rel="noopener" class="btn btn-ghost">Message on LinkedIn</a>
             <a href="https://github.com/Nitin-1947" target="_blank" rel="noopener" class="btn btn-ghost">View GitHub</a>
           </div>
