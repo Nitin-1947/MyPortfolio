@@ -266,7 +266,7 @@
   }
   .nav-email:hover{ color:var(--accent); }
 
-  .nav-links{ display:flex; align-items:center; gap:34px; }
+  .nav-links{ display:flex; align-items:center; gap:26px; }
   .nav-links a{
     font-family:var(--font-mono);
     font-size:13px; letter-spacing:0.03em;
@@ -1546,6 +1546,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#certificates">Certificates</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -1654,6 +1655,56 @@
             <div><div class="k">Status</div><div class="v">Open to internships &amp; opportunities</div></div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Experience</div>
+        <h2>Internship &amp; Hands-On Training</h2>
+        <p>Practical industry training applying VAPT, network defense, and web security fundamentals across real-world lab environments.</p>
+      </div>
+
+      <div class="project-list">
+        <article class="project-card reveal">
+          <div class="project-meta">
+            <div class="project-file">EXP_01 // INTERNSHIP</div>
+            <span class="badge badge-live">Completed</span>
+            <div class="cert-extra">19 Sep – 15 Nov 2026</div>
+            <div class="cert-extra">Cert ID: 956bb0fc8f79a5f1</div>
+          </div>
+          <div class="project-body">
+            <h3>Cyber Security Internship</h3>
+            <div class="project-role">Organization — <b>Cyber Secured India · SafeSkillz Ltd. · Cyber Security Africa</b></div>
+            <p>Completed an intensive cybersecurity training and internship program focused on practical security labs, industrial projects, vulnerability assessment, and penetration testing workflows.</p>
+            <ul class="project-outcomes">
+              <li>Gained hands-on experience in cybersecurity through practical labs and industrial projects</li>
+              <li>Worked on VAPT, network security, web application security, and OWASP Top 10 vulnerabilities</li>
+              <li>Used tools like Nmap, Burp Suite, Wireshark, Metasploit, and Kali Linux</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tag">VAPT</span>
+              <span class="tag">OWASP Top 10</span>
+              <span class="tag">Network Security</span>
+              <span class="tag">Web App Security</span>
+              <span class="tag">Nmap</span>
+              <span class="tag">Burp Suite</span>
+              <span class="tag">Wireshark</span>
+              <span class="tag">Metasploit</span>
+              <span class="tag">Kali Linux</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="btn btn-primary" id="expShowCertBtn" data-open-cert="CERT_08">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                Show Certificate
+              </button>
+              <a href="#certificates" class="btn btn-ghost">All Certificates &rarr;</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -2941,6 +2992,21 @@
   buildDots();
   updateSliderUI();
 
+  // Direct "Show Certificate" triggers (e.g. from Experience section)
+  document.querySelectorAll('[data-open-cert]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetCode = btn.getAttribute('data-open-cert');
+      const targetCard = certCards.find(c => {
+        const num = c.querySelector('.cert-num');
+        return num && num.textContent.trim() === targetCode;
+      });
+      if (!targetCard) return;
+      if (targetCard.hidden) applyFilter('all');
+      const thumb = targetCard.querySelector('.cert-thumb[data-full]');
+      if (thumb) openLightboxFromThumb(thumb);
+    });
+  });
+
   // ============================================
   // TUX PENGUIN ROAMING MASCOT & EXPLORER GUIDE
   // ============================================
@@ -2963,6 +3029,7 @@
     const sections = [
       { id: 'home', label: 'Hero' },
       { id: 'about', label: 'About' },
+      { id: 'experience', label: 'Experience' },
       { id: 'skills', label: 'Skills' },
       { id: 'certificates', label: 'Certificates' },
       { id: 'projects', label: 'Projects' },
@@ -2979,7 +3046,11 @@
       about: [
         { emote: 'happy', action: 'shrug', mood: 'tux.sh · dossier', fx: '🐟', text: "20 years old & securing clouds? Meanwhile I'm guarding imaginary fish." },
         { emote: 'wink', action: 'stretch', mood: 'tux.sh · fun fact', fx: '☕', text: "Rumor has it `sudo apt-get coffee` fuels 99% of Nitin's morning scans." },
-        { emote: 'wave', action: 'wave', mood: 'tux.sh · status', fx: '🛡️', text: "B.Tech CS + CyberSec at Chameli Devi Group of Institutions!" }
+        { emote: 'wave', action: 'wave', mood: 'tux.sh · status', fx: '🛡️', text: "B.Tech CS + CyberSec at Acropolis Institute of Technology & Research!" }
+      ],
+      experience: [
+        { emote: 'scan', action: 'clap', mood: 'tux.sh · field ops', fx: '🛡️', text: "Real-world CyberSec internship! Click 'Show Certificate' to view the badge!" },
+        { emote: 'cool', action: 'cheer', mood: 'tux.sh · vapt labs', fx: '🧪', text: "Nmap, Burp Suite, Wireshark & Metasploit — Nitin tested them all in labs!" }
       ],
       skills: [
         { emote: 'cool', action: 'cheer', mood: 'tux.sh · leet mode', fx: '😎', text: "Python + Wazuh + CloudSec? Okay, now I NEED the cyber shades." },
@@ -3192,9 +3263,9 @@
         showBubble({
           emote: 'dance',
           action: 'flip',
-          mood: 'tux.sh · 7/7 badge!',
+          mood: `tux.sh · ${sections.length}/${sections.length} badge!`,
           fx: '🏆',
-          text: "7/7 sections explored! You're officially a Certified Portfolio Explorer!"
+          text: `${sections.length}/${sections.length} sections explored! You're officially a Certified Portfolio Explorer!`
         }, 7000);
         return;
       }
