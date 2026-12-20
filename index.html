@@ -417,62 +417,135 @@
   .icon-link svg{ width:18px; height:18px; }
 
   /* scan card */
-  .scan-card{
+  /* ============================================
+     3D MINECRAFT VOXEL WALLPAPER & PLAYABLE GAME
+     ============================================ */
+  .mc-stage{
     position:relative;
-    background:linear-gradient(180deg, var(--surface), var(--surface-2));
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:26px 26px 22px;
-    overflow:hidden;
-    box-shadow:0 30px 70px -30px rgba(0,0,0,0.6);
     width:100%;
-    max-width:460px;
+    max-width:920px;
+    margin:48px auto 0;
+    border-radius:var(--radius);
+    border:1px solid var(--border);
+    background:var(--surface);
+    box-shadow:0 32px 72px -30px rgba(0,0,0,0.68);
+    overflow:hidden;
   }
-  .hero-grid .scan-card{
-    margin:56px auto 0;
+  .mc-stage.is-fs{
+    position:fixed; inset:14px; z-index:200;
+    max-width:none; margin:0;
+    display:flex; flex-direction:column;
   }
-  .scan-card::before{
-    content:"";
-    position:absolute; left:0; right:0; height:120px;
-    background:linear-gradient(180deg, transparent, rgba(51,214,166,0.16), transparent);
-    animation:scan 3.6s linear infinite;
+  .mc-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:10px 14px;
+    background:var(--surface-2);
+    border-bottom:1px solid var(--border-soft);
+    font-family:var(--font-mono); font-size:11.5px;
   }
-  @keyframes scan{
-    0%{ top:-120px; }
-    100%{ top:100%; }
-  }
-  .scan-head{
-    display:flex; align-items:center; justify-content:space-between;
-    font-family:var(--font-mono); font-size:11.5px; color:var(--text-faint);
-    padding-bottom:16px; border-bottom:1px solid var(--border-soft);
-    letter-spacing:0.06em;
-  }
-  .scan-dots{ display:flex; gap:6px; }
-  .scan-dots span{ width:8px; height:8px; border-radius:50%; background:var(--border); }
-  .scan-dots span:nth-child(1){ background:#F0605A; }
-  .scan-dots span:nth-child(2){ background:var(--amber); }
-  .scan-dots span:nth-child(3){ background:var(--accent); }
-
-  .scan-body{ padding-top:18px; font-family:var(--font-mono); font-size:13px; position:relative; z-index:1; }
-  .scan-row{
-    display:flex; justify-content:space-between; align-items:baseline;
-    padding:11px 0; border-bottom:1px solid var(--border-soft);
-    color:var(--text-dim);
-  }
-  .scan-row:last-of-type{ border-bottom:none; }
-  .scan-row span:last-child{ color:var(--text); text-align:right; }
-
-  .scan-status{
-    margin-top:18px;
-    display:flex; align-items:center; gap:10px;
-    font-family:var(--font-mono); font-size:12px;
-    color:var(--accent);
-    background:var(--accent-soft);
+  .mc-bar-left{ display:flex; align-items:center; gap:10px; }
+  .mc-mode-pill{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:3px 9px; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent);
     border:1px solid var(--accent-line);
-    border-radius:8px;
-    padding:11px 14px;
+    font-size:10.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
   }
-  .scan-status svg{ width:15px; height:15px; flex-shrink:0; }
+  .mc-mode-pill::before{
+    content:""; width:6px; height:6px; border-radius:50%; background:var(--accent);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  .mc-title{ color:var(--text-dim); font-weight:600; }
+  .mc-controls{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .mc-btn{
+    padding:5px 10px; border-radius:7px;
+    border:1px solid var(--border); background:var(--surface); color:var(--text-dim);
+    font-family:var(--font-mono); font-size:11px;
+    transition:border-color .18s, color .18s, background .18s;
+  }
+  .mc-btn:hover{ border-color:var(--accent-line); color:var(--text); }
+  .mc-btn.is-on{
+    background:var(--accent-soft); border-color:var(--accent-line); color:var(--accent); font-weight:600;
+  }
+  .mc-viewport{
+    position:relative;
+    width:100%;
+    height:440px;
+    background:#0c172a;
+    overflow:hidden;
+    user-select:none;
+    touch-action:none;
+  }
+  .mc-stage.is-fs .mc-viewport{ flex:1; height:auto; }
+  #mcCanvas{
+    width:100%; height:100%; display:block; cursor:grab;
+  }
+  #mcCanvas.is-playing{ cursor:crosshair; }
+  #mcCanvas:active{ cursor:grabbing; }
+  #mcCanvas.is-playing:active{ cursor:crosshair; }
+
+  .mc-hud{
+    position:absolute; top:12px; left:12px; right:12px;
+    display:flex; justify-content:space-between; align-items:flex-start; gap:8px;
+    pointer-events:none;
+  }
+  .mc-stats{
+    display:flex; gap:8px; flex-wrap:wrap;
+    font-family:var(--font-mono); font-size:11px;
+  }
+  .mc-stat{
+    padding:5px 10px; border-radius:8px;
+    background:rgba(10,17,32,0.72); backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,0.12); color:#E8ECF6;
+  }
+  .mc-stat b{ color:#33D6A6; }
+  .mc-tip{
+    padding:5px 10px; border-radius:8px;
+    background:rgba(10,17,32,0.72); backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,0.12); color:#94A1BD;
+    font-family:var(--font-mono); font-size:10.5px;
+  }
+
+  .mc-hotbar{
+    position:absolute; bottom:12px; left:50%; transform:translateX(-50%);
+    display:flex; gap:4px; padding:5px; border-radius:10px;
+    background:rgba(10,17,32,0.82); backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,0.16);
+  }
+  .mc-slot{
+    position:relative; width:36px; height:36px; border-radius:7px;
+    border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.05);
+    display:grid; place-items:center; padding:0;
+    transition:transform .12s, border-color .15s;
+  }
+  .mc-slot:hover{ transform:translateY(-2px); border-color:rgba(255,255,255,0.4); }
+  .mc-slot.is-sel{ border:2px solid #33D6A6; background:rgba(51,214,166,0.18); }
+  .mc-slot canvas{ width:22px; height:22px; image-rendering:pixelated; border-radius:3px; }
+  .mc-slot-num{
+    position:absolute; top:1px; left:3px;
+    font-family:var(--font-mono); font-size:8.5px; color:rgba(255,255,255,0.65);
+    pointer-events:none;
+  }
+
+  .mc-dpad{
+    position:absolute; bottom:12px; right:12px;
+    display:grid; grid-template-columns:repeat(3, 30px); gap:3px;
+  }
+  .mc-dpad button{
+    height:30px; border-radius:6px;
+    border:1px solid rgba(255,255,255,0.18);
+    background:rgba(10,17,32,0.75); color:#E8ECF6;
+    font-family:var(--font-mono); font-size:11px; font-weight:600;
+    display:grid; place-items:center; padding:0;
+  }
+  .mc-dpad button:active{ background:rgba(51,214,166,0.35); border-color:#33D6A6; }
+
+  @media (max-width:720px){
+    .mc-viewport{ height:360px; }
+    .mc-tip{ display:none; }
+    .mc-dpad{ grid-template-columns:repeat(3, 28px); bottom:58px; right:10px; }
+    .mc-dpad button{ height:28px; }
+  }
 
   @media (max-width:900px){
     .hero{ padding-top:130px; }
@@ -951,7 +1024,6 @@
   .btn-primary,
   .nav-links a::after,
   .hero-kicker .dot,
-  .scan-dots span:nth-child(3),
   .timeline-item.current::before,
   .cert-done .cdot,
   .availability .dot,
@@ -1040,20 +1112,41 @@
       </div>
       </div>
 
-      <div class="scan-card">
-        <div class="scan-head">
-          <span>whoami.sh</span>
-          <div class="scan-dots"><span></span><span></span><span></span></div>
+      <div class="mc-stage" id="mcStage" aria-label="Interactive 3D Minecraft voxel wallpaper and playable game">
+        <div class="mc-bar">
+          <div class="mc-bar-left">
+            <span class="mc-mode-pill" id="mcModePill">3D Wallpaper</span>
+            <span class="mc-title">VoxelCraft 3D</span>
+          </div>
+          <div class="mc-controls">
+            <button type="button" class="mc-btn is-on" id="mcPlayBtn">▶ Play Game</button>
+            <button type="button" class="mc-btn" id="mcActionBtn" title="Toggle Left-Click between Mine and Place">⛏ Mine</button>
+            <button type="button" class="mc-btn" id="mcSkyBtn" title="Switch Day, Sunset, or Night sky">☀ Day</button>
+            <button type="button" class="mc-btn" id="mcResetBtn" title="Regenerate island">↻ Reset</button>
+            <button type="button" class="mc-btn" id="mcFsBtn" title="Expand fullscreen">⛶ Expand</button>
+          </div>
         </div>
-        <div class="scan-body">
-          <div class="scan-row"><span>name</span><span>Nitin Raghuwanshi</span></div>
-          <div class="scan-row"><span>age</span><span>20 years</span></div>
-          <div class="scan-row"><span>role</span><span>Aspiring Security Analyst</span></div>
-          <div class="scan-row"><span>focus</span><span>Cloud Security</span></div>
-          <div class="scan-row"><span>location</span><span>Indore, MP, India</span></div>
-          <div class="scan-status">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-            profile verified — open to opportunities
+        <div class="mc-viewport">
+          <canvas id="mcCanvas"></canvas>
+          <div class="mc-hud">
+            <div class="mc-stats">
+              <span class="mc-stat">Score <b id="mcScore">0</b></span>
+              <span class="mc-stat">💎 <b id="mcDiamonds">0</b></span>
+              <span class="mc-stat">Blocks <b id="mcMined">0</b></span>
+            </div>
+            <div class="mc-tip" id="mcTip">Drag to rotate · WASD + Space to move · Click to mine · Right-click to place</div>
+          </div>
+          <div class="mc-hotbar" id="mcHotbar" aria-label="Block hotbar"></div>
+          <div class="mc-dpad" aria-label="Movement controls">
+            <button type="button" data-orbit="-1" title="Rotate left">⟲</button>
+            <button type="button" data-move="w" title="Move forward (W)">W</button>
+            <button type="button" data-orbit="1" title="Rotate right">⟳</button>
+            <button type="button" data-move="a" title="Move left (A)">A</button>
+            <button type="button" data-move="jump" title="Jump (Space)">⤒</button>
+            <button type="button" data-move="d" title="Move right (D)">D</button>
+            <span></span>
+            <button type="button" data-move="s" title="Move back (S)">S</button>
+            <span></span>
           </div>
         </div>
       </div>
@@ -1915,6 +2008,714 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
   });
+</script>
+
+<script>
+/* ============ 3D MINECRAFT VOXEL WALLPAPER & PLAYABLE GAME ============ */
+(function initVoxelCraft() {
+  const stage = document.getElementById('mcStage');
+  const canvas = document.getElementById('mcCanvas');
+  if (!stage || !canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  const modePill = document.getElementById('mcModePill');
+  const playBtn = document.getElementById('mcPlayBtn');
+  const actionBtn = document.getElementById('mcActionBtn');
+  const skyBtn = document.getElementById('mcSkyBtn');
+  const resetBtn = document.getElementById('mcResetBtn');
+  const fsBtn = document.getElementById('mcFsBtn');
+  const hotbarEl = document.getElementById('mcHotbar');
+  const scoreEl = document.getElementById('mcScore');
+  const diaEl = document.getElementById('mcDiamonds');
+  const minedEl = document.getElementById('mcMined');
+
+  const GRID = 11, MAX_Y = 10;
+  const BLOCKS = [
+    { id: 1, name: 'Grass', pts: 10 },
+    { id: 2, name: 'Dirt', pts: 10 },
+    { id: 3, name: 'Stone', pts: 15 },
+    { id: 4, name: 'Oak Wood', pts: 15 },
+    { id: 5, name: 'Leaves', pts: 10 },
+    { id: 6, name: 'Diamond Ore', pts: 50 },
+    { id: 7, name: 'Glowstone', pts: 25 },
+    { id: 8, name: 'Water', pts: 5 }
+  ];
+
+  // Deterministic PRNG for pixel-art textures
+  function hash(x, y, s) {
+    let n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  function makeTex(drawFn) {
+    const c = document.createElement('canvas');
+    c.width = 16; c.height = 16;
+    const g = c.getContext('2d');
+    drawFn(g);
+    return c;
+  }
+  function shade(hex, delta) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = Math.max(0, Math.min(255, ((n >> 16) & 255) + delta));
+    const g = Math.max(0, Math.min(255, ((n >> 8) & 255) + delta));
+    const b = Math.max(0, Math.min(255, (n & 255) + delta));
+    return `rgb(${r},${g},${b})`;
+  }
+  function pixelGrid(g, base, spread, seed, extraFn) {
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const d = Math.round((hash(x, y, seed) - 0.5) * spread);
+      g.fillStyle = shade(base, d);
+      g.fillRect(x, y, 1, 1);
+    }
+    if (extraFn) extraFn(g);
+  }
+
+  const TEX = {
+    grassTop: makeTex(g => pixelGrid(g, '#4FA83D', 26, 1)),
+    grassSide: makeTex(g => {
+      pixelGrid(g, '#7A5436', 24, 2);
+      for (let x = 0; x < 16; x++) {
+        const h = 3 + Math.floor(hash(x, 0, 3) * 3);
+        for (let y = 0; y < h; y++) {
+          g.fillStyle = shade('#4FA83D', Math.round((hash(x, y, 4) - 0.5) * 24));
+          g.fillRect(x, y, 1, 1);
+        }
+      }
+    }),
+    dirt: makeTex(g => pixelGrid(g, '#7A5436', 28, 5)),
+    stone: makeTex(g => pixelGrid(g, '#7E848C', 30, 6)),
+    woodSide: makeTex(g => {
+      for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+        const stripe = (x % 3 === 0) ? -14 : 6;
+        const d = stripe + Math.round((hash(x, y, 7) - 0.5) * 16);
+        g.fillStyle = shade('#6E4C2E', d);
+        g.fillRect(x, y, 1, 1);
+      }
+    }),
+    woodTop: makeTex(g => {
+      pixelGrid(g, '#A98354', 18, 8);
+      g.strokeStyle = '#6E4C2E'; g.lineWidth = 1;
+      g.strokeRect(0.5, 0.5, 15, 15);
+      g.strokeRect(3.5, 3.5, 9, 9);
+    }),
+    leaves: makeTex(g => pixelGrid(g, '#2E7D32', 36, 9, c => {
+      for (let i = 0; i < 24; i++) {
+        c.fillStyle = '#1E5422';
+        c.fillRect(Math.floor(hash(i, 1, 10) * 16), Math.floor(hash(i, 2, 10) * 16), 1, 1);
+      }
+    })),
+    diamond: makeTex(g => pixelGrid(g, '#7E848C', 24, 11, c => {
+      [[3,3],[4,3],[3,4],[10,4],[11,4],[10,5],[6,10],[7,10],[7,11],[12,11],[12,12]].forEach(([x,y]) => {
+        c.fillStyle = '#38BDF8'; c.fillRect(x, y, 1, 1);
+        c.fillStyle = '#A5F3FC'; if (x % 2 === 0) c.fillRect(x, y, 1, 1);
+      });
+    })),
+    glowstone: makeTex(g => pixelGrid(g, '#F0A93E', 34, 12, c => {
+      [[4,4],[5,4],[4,5],[10,9],[11,9],[10,10],[7,6],[8,7]].forEach(([x,y]) => {
+        c.fillStyle = '#FFF3B0'; c.fillRect(x, y, 1, 1);
+      });
+    })),
+    water: makeTex(g => pixelGrid(g, '#2B8FD9', 20, 13, c => {
+      c.fillStyle = 'rgba(165,243,252,0.45)';
+      c.fillRect(2, 4, 5, 1); c.fillRect(8, 11, 6, 1);
+    }))
+  };
+
+  function getFaceTex(id, face) {
+    if (id === 1) return face === 'top' ? TEX.grassTop : TEX.grassSide;
+    if (id === 2) return TEX.dirt;
+    if (id === 3) return TEX.stone;
+    if (id === 4) return face === 'top' ? TEX.woodTop : TEX.woodSide;
+    if (id === 5) return TEX.leaves;
+    if (id === 6) return TEX.diamond;
+    if (id === 7) return TEX.glowstone;
+    return TEX.water;
+  }
+
+  // World map
+  let world = new Uint8Array(GRID * MAX_Y * GRID);
+  const idx = (x, y, z) => (y * GRID + z) * GRID + x;
+  const inBounds = (x, y, z) => x >= 0 && x < GRID && y >= 0 && y < MAX_Y && z >= 0 && z < GRID;
+  const getB = (x, y, z) => inBounds(x, y, z) ? world[idx(x, y, z)] : 0;
+  const setB = (x, y, z, v) => { if (inBounds(x, y, z)) world[idx(x, y, z)] = v; };
+
+  let player = { x: 5.5, y: 5, z: 6.5, vy: 0, yaw: 0, walk: 0, onGround: false };
+  let creeper = { x: 2.5, y: 4, z: 2.5, dir: 0.8, timer: 0, hurt: 0 };
+  let particles = [];
+  let popups = [];
+  let clouds = [
+    { x: 1.5, y: 8.6, z: 2.0, w: 2.6, d: 1.6, s: 0.25 },
+    { x: 7.0, y: 9.0, z: 7.5, w: 3.0, d: 1.8, s: 0.18 },
+    { x: 4.5, y: 8.4, z: 8.5, w: 2.0, d: 1.4, s: 0.22 }
+  ];
+
+  function buildIsland() {
+    world.fill(0);
+    for (let x = 0; x < GRID; x++) {
+      for (let z = 0; z < GRID; z++) {
+        const dx = x - 5, dz = z - 5;
+        const dist = Math.hypot(dx, dz);
+        if (dist > 5.7) continue;
+        // Floating island underside depth
+        const bottom = dist > 4.4 ? 1 : (dist > 3.0 ? 1 : 0);
+        let topY = 3;
+        if (x >= 6 && z <= 4) topY = 4; // small grassy hill
+        if (x <= 3 && z >= 6) topY = 3;
+        for (let y = bottom; y <= topY; y++) {
+          if (y === topY) setB(x, y, z, 1);
+          else if (y >= topY - 1) setB(x, y, z, 2);
+          else setB(x, y, z, 3);
+        }
+      }
+    }
+    // Pond
+    [[2,3,6],[3,3,6],[2,3,7],[3,3,7]].forEach(([x,y,z]) => setB(x,y,z,8));
+    // Diamond ore veins
+    [[4,1,4],[7,2,3],[5,1,6],[8,2,5]].forEach(([x,y,z]) => setB(x,y,z,6));
+    // Oak Tree at (8, 5..8, 2)
+    for (let y = 5; y <= 7; y++) setB(8, y, 2, 4);
+    for (let lx = 7; lx <= 9; lx++) for (let lz = 1; lz <= 3; lz++) {
+      setB(lx, 7, lz, 5);
+      setB(lx, 8, lz, 5);
+    }
+    setB(8, 7, 2, 4);
+    setB(8, 9, 2, 5);
+    // Glowstone lantern post
+    setB(3, 4, 3, 4);
+    setB(3, 5, 3, 7);
+    // Reset entities & particles
+    player = { x: 5.5, y: 5.0, z: 6.2, vy: 0, yaw: 0, walk: 0, onGround: false };
+    creeper = { x: 2.5, y: 4.5, z: 2.5, dir: 0.9, timer: 0, hurt: 0 };
+    particles = [];
+    popups = [];
+  }
+  buildIsland();
+
+  // State
+  let playing = false;
+  let placeMode = false;
+  let selectedSlot = 0; // index into BLOCKS (0..6)
+  let skyMode = 0; // 0: Day, 1: Sunset, 2: Night
+  let score = 0, diamonds = 0, mined = 0;
+  let camYaw = 0.72, camPitch = 0.56, camZoom = 1.0;
+  let dragging = false, dragMoved = false, lastX = 0, lastY = 0;
+  let pointerX = -1, pointerY = -1, hovered = null;
+  let visible = true;
+  const keys = {};
+
+  // Hotbar UI (slots 1..7)
+  BLOCKS.slice(0, 7).forEach((b, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mc-slot' + (i === 0 ? ' is-sel' : '');
+    btn.title = `${b.name} (${i + 1})`;
+    btn.setAttribute('aria-label', `Select ${b.name}`);
+    const num = document.createElement('span');
+    num.className = 'mc-slot-num';
+    num.textContent = String(i + 1);
+    const sw = document.createElement('canvas');
+    sw.width = 16; sw.height = 16;
+    sw.getContext('2d').drawImage(getFaceTex(b.id, b.id === 1 ? 'top' : 'side'), 0, 0);
+    btn.append(num, sw);
+    btn.addEventListener('click', () => {
+      selectSlot(i);
+      setPlay(true);
+      setPlaceMode(true);
+    });
+    hotbarEl.append(btn);
+  });
+
+  function selectSlot(i) {
+    selectedSlot = Math.max(0, Math.min(6, i));
+    hotbarEl.querySelectorAll('.mc-slot').forEach((el, idx) => el.classList.toggle('is-sel', idx === selectedSlot));
+  }
+  function setPlay(on) {
+    playing = on;
+    modePill.textContent = playing ? 'Playing Live' : '3D Wallpaper';
+    playBtn.textContent = playing ? '⏸ Wallpaper' : '▶ Play Game';
+    playBtn.classList.toggle('is-on', !playing);
+    canvas.classList.toggle('is-playing', playing);
+  }
+  function setPlaceMode(on) {
+    placeMode = on;
+    actionBtn.textContent = placeMode ? '🧱 Place' : '⛏ Mine';
+    actionBtn.classList.toggle('is-on', placeMode);
+  }
+
+  playBtn.addEventListener('click', () => setPlay(!playing));
+  actionBtn.addEventListener('click', () => { setPlay(true); setPlaceMode(!placeMode); });
+  skyBtn.addEventListener('click', () => {
+    skyMode = (skyMode + 1) % 3;
+    skyBtn.textContent = skyMode === 0 ? '☀ Day' : (skyMode === 1 ? '🌅 Sunset' : '🌙 Night');
+  });
+  resetBtn.addEventListener('click', () => {
+    buildIsland();
+    score = 0; diamonds = 0; mined = 0;
+    scoreEl.textContent = '0'; diaEl.textContent = '0'; minedEl.textContent = '0';
+  });
+  fsBtn.addEventListener('click', () => {
+    const fs = stage.classList.toggle('is-fs');
+    fsBtn.textContent = fs ? '✕ Close' : '⛶ Expand';
+    document.body.style.overflow = fs ? 'hidden' : '';
+    resize();
+  });
+
+  // Resize crisp DPR
+  let W = 800, H = 440, dpr = 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    W = Math.max(200, Math.round(rect.width));
+    H = Math.max(200, Math.round(rect.height));
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Pause when scrolled out of view
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.05 }).observe(stage);
+
+  // 3D Camera projection
+  const CX = 5.5, CY = 3.2, CZ = 5.5;
+  function project(wx, wy, wz) {
+    const x = wx - CX, y = wy - CY, z = wz - CZ;
+    const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
+    const cp = Math.cos(camPitch), sp = Math.sin(camPitch);
+    const rx = x * cy - z * sy;
+    const rz = x * sy + z * cy;
+    const ry = y * cp - rz * sp;
+    const depth = y * sp + rz * cp;
+    const scale = Math.min(W, H) * 0.068 * camZoom;
+    const persp = 1 / (1 - depth * 0.028);
+    return {
+      x: W * 0.5 + rx * scale * persp,
+      y: H * 0.53 - ry * scale * persp,
+      z: depth
+    };
+  }
+
+  function pointInQuad(px, py, q) {
+    let pos = 0, neg = 0;
+    for (let i = 0; i < 4; i++) {
+      const a = q[i], b = q[(i + 1) % 4];
+      const cross = (b.x - a.x) * (py - a.y) - (b.y - a.y) * (px - a.x);
+      if (cross >= 0) pos++; else neg++;
+    }
+    return pos === 4 || neg === 4;
+  }
+
+  function spawnParticles(x, y, z, color, count) {
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: x + 0.5, y: y + 0.5, z: z + 0.5,
+        vx: (Math.random() - 0.5) * 3.5,
+        vy: 1.5 + Math.random() * 3.2,
+        vz: (Math.random() - 0.5) * 3.5,
+        life: 0.55 + Math.random() * 0.35,
+        color
+      });
+    }
+  }
+  function addPopup(wx, wy, wz, text, color) {
+    popups.push({ x: wx, y: wy, z: wz, text, color, life: 1.0 });
+  }
+
+  function supportY(px, pz, curY) {
+    const bx = Math.floor(px), bz = Math.floor(pz);
+    for (let y = Math.min(MAX_Y - 1, Math.floor(curY + 0.6)); y >= 0; y--) {
+      const b = getB(bx, y, bz);
+      if (b && b !== 8) return y + 1;
+    }
+    return -10;
+  }
+
+  function update(dt, t) {
+    if (!playing) camYaw += dt * 0.22;
+    else {
+      if (keys['q']) camYaw -= dt * 1.8;
+      if (keys['e']) camYaw += dt * 1.8;
+    }
+
+    // Drift clouds
+    clouds.forEach(c => {
+      c.x += c.s * dt;
+      if (c.x > GRID + 2) c.x = -3;
+    });
+
+    // Move player
+    let mx = 0, mz = 0;
+    if (keys['w'] || keys['arrowup']) mz -= 1;
+    if (keys['s'] || keys['arrowdown']) mz += 1;
+    if (keys['a'] || keys['arrowleft']) mx -= 1;
+    if (keys['d'] || keys['arrowright']) mx += 1;
+    if (mx !== 0 || mz !== 0) {
+      const len = Math.hypot(mx, mz);
+      mx /= len; mz /= len;
+      const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
+      const wx = mx * cy + mz * sy;
+      const wz = -mx * sy + mz * cy;
+      const spd = 3.6 * dt;
+      const nx = player.x + wx * spd, nz = player.z + wz * spd;
+      const hNext = supportY(nx, nz, player.y);
+      if (hNext > 0 && hNext - player.y <= 1.05) {
+        player.x = Math.max(0.3, Math.min(GRID - 0.3, nx));
+        player.z = Math.max(0.3, Math.min(GRID - 0.3, nz));
+        player.yaw = Math.atan2(wx, wz);
+        player.walk += dt * 10;
+      }
+    }
+    if ((keys[' '] || keys['jump']) && player.onGround) {
+      player.vy = 6.2;
+      player.onGround = false;
+    }
+    player.vy -= 16 * dt;
+    player.y += player.vy * dt;
+    const floor = supportY(player.x, player.z, player.y);
+    if (floor > 0 && player.y <= floor) {
+      player.y = floor;
+      player.vy = 0;
+      player.onGround = true;
+    } else if (player.y < -3) {
+      player.x = 5.5; player.y = 6; player.z = 5.5; player.vy = 0;
+    } else {
+      player.onGround = false;
+    }
+
+    // Roaming Creeper AI
+    creeper.timer -= dt;
+    if (creeper.hurt > 0) creeper.hurt -= dt;
+    if (creeper.timer <= 0) {
+      creeper.dir += (Math.random() - 0.5) * 2.2;
+      creeper.timer = 1.2 + Math.random() * 2.0;
+    }
+    const cnx = creeper.x + Math.sin(creeper.dir) * 0.95 * dt;
+    const cnz = creeper.z + Math.cos(creeper.dir) * 0.95 * dt;
+    const ch = supportY(cnx, cnz, creeper.y);
+    if (ch > 0 && Math.abs(ch - creeper.y) <= 1.0) {
+      creeper.x = cnx; creeper.z = cnz; creeper.y = ch;
+    } else {
+      creeper.dir += Math.PI * 0.75;
+    }
+
+    // Particles & popups
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.vy -= 10 * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = popups.length - 1; i >= 0; i--) {
+      popups[i].y += dt * 1.4;
+      popups[i].life -= dt;
+      if (popups[i].life <= 0) popups.splice(i, 1);
+    }
+  }
+
+  function drawTexturedQuad(pts, tex, shadeAlpha, isWater) {
+    const ux = pts[1].x - pts[0].x, uy = pts[1].y - pts[0].y;
+    const vx = pts[3].x - pts[0].x, vy = pts[3].y - pts[0].y;
+    if (Math.abs(ux * vy - uy * vx) < 0.05) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    ctx.lineTo(pts[1].x, pts[1].y);
+    ctx.lineTo(pts[2].x, pts[2].y);
+    ctx.lineTo(pts[3].x, pts[3].y);
+    ctx.closePath();
+    if (isWater) ctx.globalAlpha = 0.78;
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.transform(ux, uy, vx, vy, pts[0].x, pts[0].y);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(tex, 0, 0, 16, 16, 0, 0, 1, 1);
+    ctx.restore();
+    if (shadeAlpha > 0) {
+      ctx.fillStyle = `rgba(4,10,24,${shadeAlpha})`;
+      ctx.fill();
+    }
+    ctx.strokeStyle = 'rgba(0,0,0,0.16)';
+    ctx.lineWidth = 0.6;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function pushBox(drawList, cx, cy, cz, sx, sy, sz, yaw, colors, tag) {
+    const hw = sx / 2, hd = sz / 2;
+    const c = Math.cos(yaw), s = Math.sin(yaw);
+    const camX = Math.sin(camYaw) * Math.cos(camPitch);
+    const camY = Math.sin(camPitch);
+    const camZ = Math.cos(camYaw) * Math.cos(camPitch);
+    function v(lx, ly, lz) {
+      const rx = lx * c - lz * s, rz = lx * s + lz * c;
+      return project(cx + rx, cy + ly, cz + rz);
+    }
+    const pts = [
+      v(-hw, 0, -hd), v(hw, 0, -hd), v(hw, 0, hd), v(-hw, 0, hd),
+      v(-hw, sy, -hd), v(hw, sy, -hd), v(hw, sy, hd), v(-hw, sy, hd)
+    ];
+    const faces = [
+      { f: [4,5,6,7], n: [0, 1, 0],  col: colors.top },
+      { f: [0,1,5,4], n: [s, 0, -c], col: colors.side },
+      { f: [1,2,6,5], n: [c, 0, s],  col: colors.side },
+      { f: [2,3,7,6], n: [-s, 0, c], col: colors.front || colors.side },
+      { f: [3,0,4,7], n: [-c, 0, -s],col: colors.side }
+    ];
+    faces.forEach(({ f, n, col }) => {
+      if (n[0] * camX + n[1] * camY + n[2] * camZ < -0.05) return;
+      const q = f.map(i => pts[i]);
+      const depth = (q[0].z + q[1].z + q[2].z + q[3].z) * 0.25;
+      drawList.push({ kind: 'boxface', depth, pts: q, color: col, tag });
+    });
+  }
+
+  let pickFaces = [];
+
+  function drawScene(t) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Sky gradient
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    if (skyMode === 0) { sky.addColorStop(0, '#0f2847'); sky.addColorStop(1, '#1d5685'); }
+    else if (skyMode === 1) { sky.addColorStop(0, '#1c1538'); sky.addColorStop(0.6, '#7a334e'); sky.addColorStop(1, '#d97736'); }
+    else { sky.addColorStop(0, '#050914'); sky.addColorStop(1, '#0b1630'); }
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Stars at Night / Sunset
+    if (skyMode > 0) {
+      for (let i = 0; i < 42; i++) {
+        const sx = hash(i, 1, 99) * W, sy = hash(i, 2, 99) * H * 0.65;
+        const tw = 0.35 + 0.55 * Math.abs(Math.sin(t * 2 + i));
+        ctx.fillStyle = `rgba(255,255,255,${tw})`;
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+    }
+
+    const drawList = [];
+    const camX = Math.sin(camYaw) * Math.cos(camPitch);
+    const camY = Math.sin(camPitch);
+    const camZ = Math.cos(camYaw) * Math.cos(camPitch);
+    const faceDefs = [
+      { n: [0,1,0],  type: 'top',   shade: 0,    verts: [[0,1,0],[1,1,0],[1,1,1],[0,1,1]] },
+      { n: [0,0,1],  type: 'side',  shade: 0.16, verts: [[0,1,1],[1,1,1],[1,0,1],[0,0,1]] },
+      { n: [0,0,-1], type: 'side',  shade: 0.24, verts: [[1,1,0],[0,1,0],[0,0,0],[1,0,0]] },
+      { n: [1,0,0],  type: 'side',  shade: 0.32, verts: [[1,1,1],[1,1,0],[1,0,0],[1,0,1]] },
+      { n: [-1,0,0], type: 'side',  shade: 0.20, verts: [[0,1,0],[0,1,1],[0,0,1],[0,0,0]] }
+    ];
+
+    // Collect exposed voxel faces
+    for (let y = 0; y < MAX_Y; y++) {
+      for (let z = 0; z < GRID; z++) {
+        for (let x = 0; x < GRID; x++) {
+          const b = getB(x, y, z);
+          if (!b) continue;
+          const wave = b === 8 ? Math.sin(t * 3 + x + z) * 0.06 - 0.12 : 0;
+          faceDefs.forEach(fd => {
+            const nx = x + fd.n[0], ny = y + fd.n[1], nz = z + fd.n[2];
+            const nb = getB(nx, ny, nz);
+            if (nb && (b === 8 || nb !== 8)) return;
+            // Facing camera check
+            if (fd.n[0] * camX + fd.n[1] * camY + fd.n[2] * camZ < -0.05) return;
+            const q = fd.verts.map(([vx, vy, vz]) => project(x + vx, y + vy + (vy === 1 ? wave : 0), z + vz));
+            const depth = (q[0].z + q[1].z + q[2].z + q[3].z) * 0.25;
+            const nightBoost = (skyMode === 2 && (b === 6 || b === 7)) ? 0 : (skyMode === 2 ? 0.22 : 0);
+            drawList.push({
+              kind: 'voxel', depth, pts: q,
+              tex: getFaceTex(b, fd.type),
+              shade: Math.min(0.65, fd.shade + nightBoost),
+              isWater: b === 8,
+              bx: x, by: y, bz: z, n: fd.n
+            });
+          });
+        }
+      }
+    }
+
+    // Add 3D clouds
+    clouds.forEach(c => {
+      pushBox(drawList, c.x, c.y, c.z, c.w, 0.45, c.d, 0,
+        { top: 'rgba(255,255,255,0.86)', side: 'rgba(218,230,245,0.72)' });
+    });
+
+    // Add 3D Steve
+    const sw = Math.sin(player.walk) * 0.15;
+    pushBox(drawList, player.x, player.y, player.z, 0.44, 0.55, 0.28, player.yaw,
+      { top: '#1D4ED8', side: '#1E40AF' }); // legs
+    pushBox(drawList, player.x, player.y + 0.55, player.z, 0.48, 0.58, 0.30, player.yaw,
+      { top: '#0EA5E9', side: '#0284C7' }); // torso
+    pushBox(drawList, player.x, player.y + 1.13 + Math.abs(sw) * 0.15, player.z, 0.44, 0.44, 0.44, player.yaw,
+      { top: '#3B2818', side: '#E8B892', front: '#F1C6A3' }); // head
+
+    // Add 3D Creeper
+    const cCol = creeper.hurt > 0 ? { top: '#FFFFFF', side: '#FCA5A5' } : { top: '#4ADE80', side: '#22C55E', front: '#16A34A' };
+    pushBox(drawList, creeper.x, creeper.y, creeper.z, 0.44, 0.34, 0.44, creeper.dir, cCol);
+    pushBox(drawList, creeper.x, creeper.y + 0.34, creeper.z, 0.36, 0.58, 0.28, creeper.dir, cCol);
+    pushBox(drawList, creeper.x, creeper.y + 0.92, creeper.z, 0.44, 0.44, 0.44, creeper.dir, cCol, 'creeper');
+
+    // Sort back-to-front
+    drawList.sort((a, b) => a.depth - b.depth);
+
+    pickFaces = [];
+    let newHover = null;
+    for (const item of drawList) {
+      if (item.kind === 'voxel') {
+        drawTexturedQuad(item.pts, item.tex, item.shade, item.isWater);
+        pickFaces.push(item);
+        if (pointerX >= 0 && pointInQuad(pointerX, pointerY, item.pts)) newHover = item;
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(item.pts[0].x, item.pts[0].y);
+        for (let i = 1; i < 4; i++) ctx.lineTo(item.pts[i].x, item.pts[i].y);
+        ctx.closePath();
+        ctx.fillStyle = item.color;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+        if (item.tag === 'creeper') {
+          pickFaces.push({ kind: 'creeper', pts: item.pts });
+          if (pointerX >= 0 && pointInQuad(pointerX, pointerY, item.pts)) newHover = { kind: 'creeper', pts: item.pts };
+        }
+      }
+    }
+    hovered = newHover;
+
+    // Highlight hovered 3D face
+    if (hovered && hovered.pts) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(hovered.pts[0].x, hovered.pts[0].y);
+      for (let i = 1; i < 4; i++) ctx.lineTo(hovered.pts[i].x, hovered.pts[i].y);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(51,214,166,0.22)';
+      ctx.fill();
+      ctx.strokeStyle = '#33D6A6';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Particles & floating score popups
+    for (const p of particles) {
+      const sp = project(p.x, p.y, p.z);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(sp.x - 3, sp.y - 3, 6, 6);
+    }
+    ctx.font = 'bold 12px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    for (const pop of popups) {
+      const sp = project(pop.x, pop.y, pop.z);
+      ctx.fillStyle = pop.color;
+      ctx.globalAlpha = Math.max(0, pop.life);
+      ctx.fillText(pop.text, sp.x, sp.y);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function handleBlockAction(isPlace) {
+    if (!hovered) return;
+    setPlay(true);
+    if (hovered.kind === 'creeper') {
+      creeper.hurt = 0.35;
+      creeper.dir += Math.PI;
+      score += 100;
+      scoreEl.textContent = String(score);
+      spawnParticles(creeper.x - 0.5, creeper.y + 0.8, creeper.z - 0.5, '#33D6A6', 14);
+      addPopup(creeper.x, creeper.y + 1.5, creeper.z, '+100 Creeper!', '#33D6A6');
+      return;
+    }
+    const { bx, by, bz, n } = hovered;
+    if (isPlace) {
+      const px = bx + n[0], py = by + n[1], pz = bz + n[2];
+      if (!inBounds(px, py, pz)) return;
+      if (Math.floor(player.x) === px && Math.floor(player.z) === pz && Math.abs(player.y - py) < 1.2) return;
+      setB(px, py, pz, BLOCKS[selectedSlot].id);
+      spawnParticles(px, py, pz, '#33D6A6', 6);
+    } else {
+      const old = getB(bx, by, bz);
+      if (!old) return;
+      setB(bx, by, bz, 0);
+      const info = BLOCKS.find(b => b.id === old) || BLOCKS[0];
+      score += info.pts;
+      mined += 1;
+      if (old === 6) diamonds += 1;
+      scoreEl.textContent = String(score);
+      diaEl.textContent = String(diamonds);
+      minedEl.textContent = String(mined);
+      const col = old === 6 ? '#38BDF8' : (old === 7 ? '#F0A93E' : '#4FA83D');
+      spawnParticles(bx, by, bz, col, 10);
+      addPopup(bx + 0.5, by + 1.1, bz + 0.5, `+${info.pts}${old === 6 ? ' 💎' : ''}`, col);
+    }
+  }
+
+  // Pointer & keyboard controls
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true; dragMoved = false;
+    lastX = e.clientX; lastY = e.clientY;
+    const rect = canvas.getBoundingClientRect();
+    pointerX = e.clientX - rect.left; pointerY = e.clientY - rect.top;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    const rect = canvas.getBoundingClientRect();
+    pointerX = e.clientX - rect.left; pointerY = e.clientY - rect.top;
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (Math.hypot(dx, dy) > 4) dragMoved = true;
+    camYaw -= dx * 0.008;
+    camPitch = Math.max(0.22, Math.min(1.22, camPitch + dy * 0.006));
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  canvas.addEventListener('pointerup', e => {
+    if (!dragging) return;
+    dragging = false;
+    if (!dragMoved) handleBlockAction(e.button === 2 || placeMode);
+  });
+  canvas.addEventListener('pointerleave', () => { pointerX = -1; pointerY = -1; dragging = false; });
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+  window.addEventListener('keydown', e => {
+    if (/INPUT|TEXTAREA/.test(document.activeElement && document.activeElement.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (['w','a','s','d','q','e','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) {
+      if (!visible && !stage.classList.contains('is-fs')) return;
+      if (k === ' ' || k.startsWith('arrow')) e.preventDefault();
+      keys[k] = true;
+      setPlay(true);
+    }
+    if (e.key >= '1' && e.key <= '7') selectSlot(Number(e.key) - 1);
+    if (e.key === 'Escape' && stage.classList.contains('is-fs')) fsBtn.click();
+  });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+  // On-screen D-pad & orbit buttons
+  stage.querySelectorAll('.mc-dpad button').forEach(btn => {
+    const mv = btn.dataset.move, orb = btn.dataset.orbit;
+    btn.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      setPlay(true);
+      if (mv) keys[mv] = true;
+      if (orb) camYaw += Number(orb) * 0.35;
+    });
+    const up = () => { if (mv) keys[mv] = false; };
+    btn.addEventListener('pointerup', up);
+    btn.addEventListener('pointerleave', up);
+    btn.addEventListener('pointercancel', up);
+  });
+
+  // Main loop
+  let prev = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - prev) / 1000);
+    prev = now;
+    if (visible || stage.classList.contains('is-fs')) {
+      update(dt, now / 1000);
+      drawScene(now / 1000);
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
 </script>
 
 </body>
