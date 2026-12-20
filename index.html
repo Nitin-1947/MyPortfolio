@@ -988,6 +988,298 @@
   }
   .hero-kicker .dot{ animation:pulse 2s ease-in-out infinite, accentFlow 5s linear infinite; }
   .availability .dot{ animation:pulse 2s ease-in-out infinite, accentFlow 5s linear infinite; }
+
+  /* ============================================
+     TUX PENGUIN ROAMING MASCOT
+     ============================================ */
+  .tux-stage{
+    position:fixed;
+    left:0; top:0;
+    z-index:85;
+    pointer-events:none;
+    will-change:transform;
+    transition:transform 2.2s cubic-bezier(.34,1.25,.64,1), opacity .25s ease;
+  }
+  .tux-stage.is-dragging{ transition:none; }
+  .tux-stage.is-hidden{ opacity:0; pointer-events:none; transform:translate3d(20px, calc(100vh + 40px), 0) !important; }
+
+  .tux-wrap{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    pointer-events:auto;
+    user-select:none;
+  }
+
+  .tux-bubble{
+    position:absolute;
+    bottom:calc(100% + 10px);
+    left:50%;
+    transform:translateX(-50%) translateY(6px) scale(0.95);
+    width:max-content;
+    max-width:252px;
+    min-width:170px;
+    padding:10px 12px 9px;
+    border-radius:12px;
+    background:var(--surface);
+    border:1px solid var(--accent-line);
+    box-shadow:0 16px 36px -10px var(--card-shadow);
+    color:var(--text);
+    font-size:12px;
+    line-height:1.45;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .22s ease, transform .22s ease;
+    z-index:2;
+  }
+  .tux-stage.align-left .tux-bubble{ left:0; transform:translateX(0) translateY(6px) scale(0.95); }
+  .tux-stage.align-right .tux-bubble{ left:auto; right:0; transform:translateX(0) translateY(6px) scale(0.95); }
+
+  .tux-bubble.is-open{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateX(-50%) translateY(0) scale(1);
+  }
+  .tux-stage.align-left .tux-bubble.is-open,
+  .tux-stage.align-right .tux-bubble.is-open{
+    transform:translateX(0) translateY(0) scale(1);
+  }
+
+  .tux-bubble::after{
+    content:"";
+    position:absolute;
+    top:100%; left:50%;
+    margin-left:-6px;
+    border:6px solid transparent;
+    border-top-color:var(--accent-line);
+  }
+  .tux-stage.align-left .tux-bubble::after{ left:28px; margin-left:0; }
+  .tux-stage.align-right .tux-bubble::after{ left:auto; right:28px; margin-left:0; }
+
+  .tux-bubble-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:4px;
+    font-family:var(--font-mono);
+    font-size:10px;
+    color:var(--accent);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .tux-bubble-close{
+    background:none; border:0; padding:0 2px;
+    color:var(--text-faint); font-size:13px; line-height:1;
+  }
+  .tux-bubble-close:hover{ color:var(--text); }
+
+  .tux-bubble-text{ color:var(--text); margin:0; }
+
+  .tux-bubble-foot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-top:8px;
+    padding-top:6px;
+    border-top:1px solid var(--border-soft);
+    font-family:var(--font-mono);
+    font-size:10px;
+    color:var(--text-faint);
+  }
+  .tux-explore-btn{
+    padding:3px 8px;
+    border-radius:999px;
+    border:1px solid var(--accent-line);
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-family:var(--font-mono);
+    font-size:10px;
+    font-weight:600;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .tux-explore-btn:hover{ transform:translateY(-1px); }
+
+  .tux-bot{
+    position:relative;
+    width:72px;
+    height:82px;
+    cursor:pointer;
+    border:0;
+    background:transparent;
+    padding:0;
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,0.42));
+    transition:transform .2s ease;
+  }
+  .tux-bot:hover{ transform:translateY(-3px) scale(1.05); }
+  .tux-bot:active{ transform:scale(0.95); }
+
+  .tux-svg{
+    width:100%;
+    height:100%;
+    overflow:visible;
+    transition:transform .25s ease;
+  }
+  .tux-stage.face-left .tux-svg{ transform:scaleX(-1); }
+
+  /* Floating emote particle (hearts, zzz, !?, sparkles) */
+  .tux-emote-fx{
+    position:absolute;
+    top:-10px;
+    right:-6px;
+    font-family:var(--font-mono);
+    font-size:14px;
+    font-weight:700;
+    color:var(--amber);
+    pointer-events:none;
+    opacity:0;
+  }
+  .tux-emote-fx.pop{ animation:tuxFxPop 1.25s ease forwards; }
+
+  @keyframes tuxFxPop{
+    0%{ opacity:0; transform:translateY(6px) scale(0.7); }
+    20%{ opacity:1; transform:translateY(-4px) scale(1.1); }
+    100%{ opacity:0; transform:translateY(-24px) scale(0.95); }
+  }
+
+  /* Penguin animations */
+  .tux-body-group{ transform-origin:50px 72px; animation:tuxIdleBob 2.8s ease-in-out infinite; }
+  .tux-wing-left{ transform-origin:28px 54px; transition:transform .25s ease; }
+  .tux-wing-right{ transform-origin:72px 54px; transition:transform .25s ease; }
+  .tux-foot-left, .tux-foot-right{ transform-origin:center; }
+  .tux-eyelid{ transform-origin:center 33px; animation:tuxBlink 4.6s infinite; }
+
+  .tux-stage.is-walking .tux-body-group{ animation:tuxWaddle .38s ease-in-out infinite; }
+  .tux-stage.is-walking .tux-wing-left{ animation:tuxWingWalkL .38s ease-in-out infinite; }
+  .tux-stage.is-walking .tux-wing-right{ animation:tuxWingWalkR .38s ease-in-out infinite; }
+  .tux-stage.is-walking .tux-foot-left{ animation:tuxFootL .38s ease-in-out infinite; }
+  .tux-stage.is-walking .tux-foot-right{ animation:tuxFootR .38s ease-in-out infinite; }
+
+  .tux-stage[data-emote="wave"] .tux-wing-right{ animation:tuxWave .45s ease-in-out infinite; }
+  .tux-stage[data-emote="dance"] .tux-body-group{ animation:tuxDance .45s ease-in-out infinite; }
+  .tux-stage[data-emote="dance"] .tux-wing-left{ animation:tuxWaveL .45s ease-in-out infinite; }
+  .tux-stage[data-emote="dance"] .tux-wing-right{ animation:tuxWave .45s ease-in-out infinite; }
+  .tux-stage[data-emote="jump"] .tux-body-group{ animation:tuxJump .55s cubic-bezier(.34,1.56,.64,1); }
+  .tux-stage[data-emote="sleep"] .tux-body-group{ animation:tuxSleep 3.2s ease-in-out infinite; }
+
+  /* Expression layers */
+  .tux-shades, .tux-eyes-happy, .tux-eyes-wide, .tux-eyes-sleep, .tux-glass{
+    opacity:0;
+    transition:opacity .18s ease, transform .22s ease;
+  }
+  .tux-stage[data-emote="cool"] .tux-shades,
+  .tux-stage[data-emote="dance"] .tux-shades{ opacity:1; }
+
+  .tux-stage[data-emote="happy"] .tux-eyes-normal,
+  .tux-stage[data-emote="surprised"] .tux-eyes-normal,
+  .tux-stage[data-emote="sleep"] .tux-eyes-normal,
+  .tux-stage[data-emote="wink"] .tux-eye-r-open{ opacity:0; }
+
+  .tux-stage[data-emote="happy"] .tux-eyes-happy{ opacity:1; }
+  .tux-stage[data-emote="wink"] .tux-eye-r-wink{ opacity:1 !important; }
+  .tux-stage[data-emote="surprised"] .tux-eyes-wide{ opacity:1; }
+  .tux-stage[data-emote="sleep"] .tux-eyes-sleep{ opacity:1; }
+  .tux-stage[data-emote="scan"] .tux-glass{ opacity:1; }
+
+  .tux-eye-r-wink{ opacity:0; }
+
+  .tux-hide-btn{
+    position:absolute;
+    top:-4px;
+    right:-4px;
+    width:20px; height:20px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text-faint);
+    font-size:12px; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0;
+    transition:opacity .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .tux-wrap:hover .tux-hide-btn,
+  .tux-hide-btn:focus-visible{ opacity:1; }
+  .tux-hide-btn:hover{ color:var(--text); border-color:var(--accent-line); }
+
+  .tux-recall{
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    z-index:84;
+    padding:7px 12px;
+    border-radius:999px;
+    border:1px solid var(--accent-line);
+    background:var(--surface);
+    color:var(--text);
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    display:none;
+    align-items:center;
+    gap:6px;
+    box-shadow:0 12px 26px -8px var(--card-shadow);
+    transition:transform .18s ease, border-color .18s ease;
+  }
+  .tux-recall.is-visible{ display:inline-flex; }
+  .tux-recall:hover{ transform:translateY(-2px); color:var(--accent); }
+
+  @keyframes tuxIdleBob{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-3px) rotate(1deg); }
+  }
+  @keyframes tuxWaddle{
+    0%,100%{ transform:translateY(0) rotate(-6deg); }
+    50%{ transform:translateY(-4px) rotate(6deg); }
+  }
+  @keyframes tuxWingWalkL{
+    0%,100%{ transform:rotate(14deg); }
+    50%{ transform:rotate(-16deg); }
+  }
+  @keyframes tuxWingWalkR{
+    0%,100%{ transform:rotate(-14deg); }
+    50%{ transform:rotate(16deg); }
+  }
+  @keyframes tuxFootL{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-4px) rotate(-10deg); }
+  }
+  @keyframes tuxFootR{
+    0%,100%{ transform:translateY(-4px) rotate(10deg); }
+    50%{ transform:translateY(0) rotate(0deg); }
+  }
+  @keyframes tuxWave{
+    0%,100%{ transform:rotate(-18deg); }
+    50%{ transform:rotate(-58deg); }
+  }
+  @keyframes tuxWaveL{
+    0%,100%{ transform:rotate(18deg); }
+    50%{ transform:rotate(55deg); }
+  }
+  @keyframes tuxDance{
+    0%,100%{ transform:translateY(0) rotate(-7deg) scale(1); }
+    50%{ transform:translateY(-6px) rotate(7deg) scale(1.03); }
+  }
+  @keyframes tuxJump{
+    0%{ transform:translateY(0) scale(1,1); }
+    30%{ transform:translateY(-18px) scale(0.95,1.06); }
+    70%{ transform:translateY(2px) scale(1.05,0.94); }
+    100%{ transform:translateY(0) scale(1,1); }
+  }
+  @keyframes tuxSleep{
+    0%,100%{ transform:translateY(1px) scale(1, 0.98); }
+    50%{ transform:translateY(3px) scale(1.02, 0.95); }
+  }
+  @keyframes tuxBlink{
+    0%, 92%, 100%{ transform:scaleY(0); }
+    95%{ transform:scaleY(1); }
+  }
+
+  @media (max-width:640px){
+    .tux-bot{ width:60px; height:68px; }
+    .tux-bubble{ max-width:215px; font-size:11.5px; }
+    .tux-hide-btn{ opacity:0.85; }
+  }
 </style>
 <script>
   (function(){
@@ -1859,6 +2151,127 @@
   </div>
 </footer>
 
+<!-- Tux Penguin Roaming Mascot -->
+<div class="tux-stage align-right" id="tuxStage" data-emote="wave" aria-live="polite">
+  <div class="tux-wrap">
+    <div class="tux-bubble" id="tuxBubble" role="status">
+      <div class="tux-bubble-head">
+        <span id="tuxMoodLabel">tux.sh · online</span>
+        <button type="button" class="tux-bubble-close" id="tuxBubbleClose" aria-label="Collapse speech bubble">&times;</button>
+      </div>
+      <p class="tux-bubble-text" id="tuxBubbleText">whoami? Tux.sh! Scroll down, Nitin's cyber lab awaits.</p>
+      <div class="tux-bubble-foot">
+        <span id="tuxExplorerCount">1/7 explored</span>
+        <button type="button" class="tux-explore-btn" id="tuxExploreBtn">Next section &rarr;</button>
+      </div>
+    </div>
+
+    <div class="tux-emote-fx" id="tuxEmoteFx" aria-hidden="true"></div>
+    <button type="button" class="tux-hide-btn" id="tuxHideBtn" title="Hide penguin mascot" aria-label="Hide penguin mascot">&times;</button>
+
+    <button type="button" class="tux-bot" id="tuxBot" aria-label="Tux penguin mascot — click for emotes and section tips">
+      <svg class="tux-svg" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft shadow under feet -->
+        <ellipse cx="50" cy="104" rx="26" ry="5" fill="rgba(0,0,0,0.32)"/>
+
+        <!-- Feet -->
+        <g class="tux-foot-left">
+          <path d="M38 92 C28 92 22 98 24 102 C26 105 40 104 44 100 Z" fill="#F0A93E" stroke="#C57D19" stroke-width="1.4"/>
+        </g>
+        <g class="tux-foot-right">
+          <path d="M62 92 C72 92 78 98 76 102 C74 105 60 104 56 100 Z" fill="#F0A93E" stroke="#C57D19" stroke-width="1.4"/>
+        </g>
+
+        <g class="tux-body-group">
+          <!-- Left & Right Flippers -->
+          <path class="tux-wing-left" d="M26 52 C14 58 10 74 18 81 C23 84 29 76 30 64 Z" fill="#172033" stroke="#0B101B" stroke-width="1.6"/>
+          <path class="tux-wing-right" d="M74 52 C86 58 90 74 82 81 C77 84 71 76 70 64 Z" fill="#172033" stroke="#0B101B" stroke-width="1.6"/>
+
+          <!-- Torso & Head (Tux silhouette) -->
+          <path d="M50 10 C33 10 24 22 25 39 C20 50 20 75 27 88 C33 96 42 98 50 98 C58 98 67 96 73 88 C80 75 80 50 75 39 C76 22 67 10 50 10 Z" fill="#141C2E" stroke="#2D3D61" stroke-width="1.6"/>
+
+          <!-- Glossy head highlight -->
+          <path d="M36 16 C43 13 54 13 60 17" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Little Linux-mint cyber tuft on head -->
+          <path d="M48 11 C46 5 51 3 53 9 C55 4 59 6 55 11" stroke="#33D6A6" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+          <!-- White Belly -->
+          <path d="M50 43 C35 43 29 56 30 74 C31 87 39 94 50 94 C61 94 69 87 70 74 C71 56 65 43 50 43 Z" fill="#F4F7FC"/>
+
+          <!-- Mint Terminal Badge on Chest -->
+          <rect x="42" y="61" width="16" height="11" rx="3" fill="#0A1120" stroke="#33D6A6" stroke-width="1.1"/>
+          <path d="M45 65 L48 66.8 L45 68.6 M50 68.6 H54" stroke="#33D6A6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Normal Eyes -->
+          <g class="tux-eyes-normal">
+            <ellipse cx="41" cy="31" rx="6" ry="7.4" fill="#FFFFFF"/>
+            <ellipse cx="59" cy="31" rx="6" ry="7.4" fill="#FFFFFF"/>
+            <g class="tux-pupils">
+              <circle cx="42" cy="31.5" r="3.4" fill="#0B101B"/>
+              <circle cx="43.2" cy="29.8" r="1.2" fill="#FFFFFF"/>
+              <g class="tux-eye-r-open">
+                <circle cx="58" cy="31.5" r="3.4" fill="#0B101B"/>
+                <circle cx="59.2" cy="29.8" r="1.2" fill="#FFFFFF"/>
+              </g>
+              <path class="tux-eye-r-wink" d="M54.5 32 Q59 28 63.5 32" stroke="#0B101B" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            </g>
+            <!-- Blink eyelids -->
+            <rect class="tux-eyelid" x="34" y="23" width="14" height="16" rx="6" fill="#141C2E"/>
+            <rect class="tux-eyelid" x="52" y="23" width="14" height="16" rx="6" fill="#141C2E"/>
+          </g>
+
+          <!-- Happy ^_^ Eyes -->
+          <g class="tux-eyes-happy">
+            <path d="M35.5 33 Q41 26.5 46.5 33" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path d="M53.5 33 Q59 26.5 64.5 33" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Wide Surprised Eyes -->
+          <g class="tux-eyes-wide">
+            <circle cx="41" cy="31" r="7.5" fill="#FFFFFF"/>
+            <circle cx="59" cy="31" r="7.5" fill="#FFFFFF"/>
+            <circle cx="41" cy="31" r="2.2" fill="#0B101B"/>
+            <circle cx="59" cy="31" r="2.2" fill="#0B101B"/>
+          </g>
+
+          <!-- Sleepy Eyes -->
+          <g class="tux-eyes-sleep">
+            <path d="M36 32 Q41 36 46 32" stroke="#94A1BD" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path d="M54 32 Q59 36 64 32" stroke="#94A1BD" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Cyber Shades -->
+          <g class="tux-shades">
+            <rect x="31" y="25.5" width="17" height="10.5" rx="3" fill="#08121E" stroke="#33D6A6" stroke-width="1.5"/>
+            <rect x="52" y="25.5" width="17" height="10.5" rx="3" fill="#08121E" stroke="#33D6A6" stroke-width="1.5"/>
+            <path d="M48 29.5 H52 M26 28 L31 29.5 M69 29.5 L74 28" stroke="#33D6A6" stroke-width="1.5"/>
+            <path d="M34 28 L38 33 M55 28 L59 33" stroke="rgba(51,214,166,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Beak -->
+          <path d="M42 39 C46 35 54 35 58 39 C60 42 55 48 50 48 C45 48 40 42 42 39 Z" fill="#F0A93E" stroke="#C57D19" stroke-width="1.2"/>
+          <path d="M44 41.5 Q50 44.5 56 41.5" stroke="#B66B10" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+
+          <!-- Cheeks -->
+          <ellipse cx="34" cy="39.5" rx="3.4" ry="2" fill="rgba(240,169,62,0.42)"/>
+          <ellipse cx="66" cy="39.5" rx="3.4" ry="2" fill="rgba(240,169,62,0.42)"/>
+
+          <!-- Magnifying Glass Prop (for scanning sections) -->
+          <g class="tux-glass">
+            <circle cx="80" cy="44" r="9" fill="rgba(51,214,166,0.18)" stroke="#33D6A6" stroke-width="2.2"/>
+            <line x1="74" y1="51" x2="68" y2="60" stroke="#F0A93E" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<button type="button" class="tux-recall" id="tuxRecallBtn" aria-label="Summon Tux penguin mascot">
+  <span>🐧</span><span>Summon Tux</span>
+</button>
+
 <script>
   // Mobile nav toggle
   // Theme toggle (light / dark)
@@ -2253,6 +2666,436 @@
 
   buildDots();
   updateSliderUI();
+
+  // ============================================
+  // TUX PENGUIN ROAMING MASCOT & EXPLORER GUIDE
+  // ============================================
+  (function initTuxMascot(){
+    const stage = document.getElementById('tuxStage');
+    const bot = document.getElementById('tuxBot');
+    const bubble = document.getElementById('tuxBubble');
+    const bubbleClose = document.getElementById('tuxBubbleClose');
+    const moodLabel = document.getElementById('tuxMoodLabel');
+    const bubbleText = document.getElementById('tuxBubbleText');
+    const explorerCountEl = document.getElementById('tuxExplorerCount');
+    const exploreBtn = document.getElementById('tuxExploreBtn');
+    const emoteFx = document.getElementById('tuxEmoteFx');
+    const hideBtn = document.getElementById('tuxHideBtn');
+    const recallBtn = document.getElementById('tuxRecallBtn');
+    const pupils = stage ? stage.querySelector('.tux-pupils') : null;
+    if (!stage || !bot) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sections = [
+      { id: 'home', label: 'Hero' },
+      { id: 'about', label: 'About' },
+      { id: 'skills', label: 'Skills' },
+      { id: 'certificates', label: 'Certificates' },
+      { id: 'projects', label: 'Projects' },
+      { id: 'education', label: 'Education' },
+      { id: 'contact', label: 'Contact' }
+    ];
+
+    const sectionScript = {
+      home: [
+        { emote: 'wave', mood: 'tux.sh · greeting', fx: '👋', text: "whoami? Tux.sh! Scroll down — Nitin's cyber lab awaits." },
+        { emote: 'wink', mood: 'tux.sh · pro tip', fx: '📄', text: "Grab Nitin's Resume PDF right there before I eat all the bandwidth!" },
+        { emote: 'cool', mood: 'tux.sh · root check', fx: '🐧', text: "No sudo password needed to explore this portfolio. Waddle along!" }
+      ],
+      about: [
+        { emote: 'happy', mood: 'tux.sh · dossier', fx: '🐟', text: "20 years old & securing clouds? Meanwhile I'm guarding imaginary fish." },
+        { emote: 'wink', mood: 'tux.sh · fun fact', fx: '☕', text: "Rumor has it `sudo apt-get coffee` fuels 99% of Nitin's morning scans." },
+        { emote: 'wave', mood: 'tux.sh · status', fx: '🛡️', text: "B.Tech CS + CyberSec at Chameli Devi Group of Institutions!" }
+      ],
+      skills: [
+        { emote: 'cool', mood: 'tux.sh · leet mode', fx: '😎', text: "Python + Wazuh + CloudSec? Okay, now I NEED the cyber shades." },
+        { emote: 'dance', mood: 'tux.sh · flexing', fx: '⚡', text: "My top skill is waddling at 60 FPS. Nitin's got the actual toolkit!" },
+        { emote: 'scan', mood: 'tux.sh · inspecting', fx: '🔍', text: "From Burp Suite to GenAI security — solid stack down there." }
+      ],
+      certificates: [
+        { emote: 'scan', mood: 'tux.sh · verifying', fx: '🏅', text: "16 certs! Slide the row horizontally or click one to zoom in!" },
+        { emote: 'happy', mood: 'tux.sh · tip', fx: '✨', text: "Try the Cyber, CTF, or AI filter pills — and don't miss Auto-slide!" },
+        { emote: 'cool', mood: 'tux.sh · impressed', fx: '🎖️', text: "Cisco, OPSWAT, Fortinet, CENTRI, NPTEL... Nitin collects certs like I collect pebbles!" }
+      ],
+      projects: [
+        { emote: 'scan', mood: 'tux.sh · scanning', fx: '🚨', text: "NetSentinel spots port scans faster than I spot incoming herring!" },
+        { emote: 'cool', mood: 'tux.sh · anti-phish', fx: '🪝', text: "PhishGuard uses AI to dodge sketchy links. 10/10 penguin-approved." },
+        { emote: 'happy', mood: 'tux.sh · build check', fx: '💊', text: "Seen MediShop Connect yet? Real-time pharmacy locator & orders!" }
+      ],
+      education: [
+        { emote: 'happy', mood: 'tux.sh · proud', fx: '🎓', text: "From school days to B.Tech Cybersecurity — proud penguin tears!" },
+        { emote: 'dance', mood: 'tux.sh · xp boost', fx: '📈', text: "CGPA climbing, CTF badges stacking. Keep scrolling to the end!" }
+      ],
+      contact: [
+        { emote: 'wave', mood: 'tux.sh · ping me', fx: '📬', text: "Made it to Contact! Drop Nitin an email or ping LinkedIn before I nap." },
+        { emote: 'wink', mood: 'tux.sh · open to work', fx: '🤝', text: "Looking for a driven security intern or analyst? Nitin's one click away!" }
+      ]
+    };
+
+    const boopQuips = [
+      { emote: 'surprised', mood: 'tux.sh · booped!', fx: '❗', text: "Hey!! Watch the beak! Click 'Next section' if you wanna race!" },
+      { emote: 'happy', mood: 'tux.sh · ticklish', fx: '💚', text: "Aww, free penguin belly rubs! +10 morale boost." },
+      { emote: 'dance', mood: 'tux.sh · party', fx: '🎵', text: "Penguin shuffle initiated! Wait... nobody saw that, right?" },
+      { emote: 'cool', mood: 'tux.sh · hacker', fx: '🕶️', text: "01110000 01100101 01101110 01100111 01110101 01101001 01101110!" },
+      { emote: 'jump', mood: 'tux.sh · hop!', fx: '⚡', text: "Boing! Did you check out the Projects and Certificates yet?" }
+    ];
+
+    const explored = new Set(['home']);
+    let currentSectionId = 'home';
+    let posX = Math.max(20, window.innerWidth - 110);
+    let posY = Math.max(120, window.innerHeight - 115);
+    let walkTimeout = null;
+    let roamTimer = null;
+    let idleSleepTimer = null;
+    let bubbleHideTimer = null;
+    let isDismissed = false;
+    let isDraggingBot = false;
+    let dragMovedBot = false;
+    let dragStartX = 0, dragStartY = 0, startPosX = 0, startPosY = 0;
+    let boopIndex = 0;
+    let celebratedAll = false;
+
+    function clampPos(x, y) {
+      const botW = window.innerWidth <= 640 ? 64 : 76;
+      const botH = window.innerWidth <= 640 ? 74 : 88;
+      const minX = 14;
+      const maxX = Math.max(minX, window.innerWidth - botW - 14);
+      const minY = 92;
+      const maxY = Math.max(minY, window.innerHeight - botH - 14);
+      return {
+        x: Math.min(maxX, Math.max(minX, x)),
+        y: Math.min(maxY, Math.max(minY, y))
+      };
+    }
+
+    function updateAlignment(targetX) {
+      const mid = window.innerWidth / 2;
+      stage.classList.remove('align-left', 'align-right');
+      if (targetX < 180) stage.classList.add('align-left');
+      else if (targetX > window.innerWidth - 200) stage.classList.add('align-right');
+      else if (targetX < mid) stage.classList.add('align-left');
+      else stage.classList.add('align-right');
+    }
+
+    function triggerFx(symbol) {
+      if (!symbol || !emoteFx) return;
+      emoteFx.textContent = symbol;
+      emoteFx.classList.remove('pop');
+      void emoteFx.offsetWidth;
+      emoteFx.classList.add('pop');
+    }
+
+    function setEmote(emote, fxSymbol) {
+      stage.setAttribute('data-emote', emote || 'normal');
+      if (fxSymbol) triggerFx(fxSymbol);
+    }
+
+    function updateExplorerUI() {
+      const count = explored.size;
+      explorerCountEl.textContent = `${count}/${sections.length} explored`;
+      const nextUnvisited = sections.find(s => !explored.has(s.id));
+      if (nextUnvisited) {
+        exploreBtn.textContent = `Visit ${nextUnvisited.label} \u2192`;
+        exploreBtn.dataset.target = nextUnvisited.id;
+      } else {
+        const curIdx = sections.findIndex(s => s.id === currentSectionId);
+        const nextSec = sections[(curIdx + 1) % sections.length];
+        exploreBtn.textContent = `Jump to ${nextSec.label} \u2192`;
+        exploreBtn.dataset.target = nextSec.id;
+      }
+    }
+
+    function showBubble(entry, autoCloseMs) {
+      if (isDismissed || lightbox.classList.contains('open')) return;
+      if (entry) {
+        moodLabel.textContent = entry.mood;
+        bubbleText.textContent = entry.text;
+        setEmote(entry.emote, entry.fx);
+      }
+      updateExplorerUI();
+      bubble.classList.add('is-open');
+      clearTimeout(bubbleHideTimer);
+      if (autoCloseMs) {
+        bubbleHideTimer = setTimeout(() => {
+          if (!stage.matches(':hover')) bubble.classList.remove('is-open');
+        }, autoCloseMs);
+      }
+    }
+
+    function moveTuxTo(targetX, targetY, durationMs = 2100) {
+      if (isDismissed) return;
+      const clamped = clampPos(targetX, targetY);
+      const dx = clamped.x - posX;
+      if (Math.abs(dx) > 12) {
+        stage.classList.toggle('face-left', dx < 0);
+      }
+      posX = clamped.x;
+      posY = clamped.y;
+      updateAlignment(posX);
+
+      if (!prefersReduced && Math.hypot(dx, clamped.y - posY) > 6) {
+        stage.style.transitionDuration = (durationMs / 1000).toFixed(2) + 's';
+        stage.classList.add('is-walking');
+        clearTimeout(walkTimeout);
+        walkTimeout = setTimeout(() => {
+          stage.classList.remove('is-walking');
+        }, durationMs);
+      } else {
+        stage.classList.remove('is-walking');
+      }
+      stage.style.transform = `translate3d(${Math.round(posX)}px, ${Math.round(posY)}px, 0)`;
+    }
+
+    function pickWaypointForSection(secId) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const isMobile = vw <= 640;
+      // Keep Tux along bottom or outer side lanes so it stays entertaining without blocking main content
+      const lanes = isMobile
+        ? [
+            { x: vw - 80, y: vh - 96 },
+            { x: 18, y: vh - 96 }
+          ]
+        : [
+            { x: vw - 108, y: vh - 112 },
+            { x: 24, y: vh - 112 },
+            { x: vw - 114, y: Math.max(120, vh * 0.56) },
+            { x: 24, y: Math.max(120, vh * 0.62) },
+            { x: vw * 0.78, y: vh - 106 },
+            { x: vw * 0.14, y: vh - 106 }
+          ];
+      // Slight bias by section + randomness
+      const seedOffset = sections.findIndex(s => s.id === secId);
+      const candidates = lanes.filter(p => Math.hypot(p.x - posX, p.y - posY) > 70);
+      const pool = candidates.length ? candidates : lanes;
+      const pick = pool[(Math.floor(Math.random() * pool.length) + Math.max(0, seedOffset)) % pool.length];
+      return {
+        x: pick.x + (Math.random() * 24 - 12),
+        y: pick.y + (Math.random() * 14 - 7)
+      };
+    }
+
+    function reactToSection(secId, forceSpeak) {
+      const firstVisit = !explored.has(secId);
+      explored.add(secId);
+      currentSectionId = secId;
+
+      if (explored.size === sections.length && !celebratedAll) {
+        celebratedAll = true;
+        showBubble({
+          emote: 'dance',
+          mood: 'tux.sh · 7/7 badge!',
+          fx: '🏆',
+          text: "7/7 sections explored! You're officially a Certified Portfolio Explorer!"
+        }, 7000);
+        return;
+      }
+
+      if (firstVisit || forceSpeak) {
+        const lines = sectionScript[secId] || sectionScript.home;
+        const entry = lines[Math.floor(Math.random() * lines.length)];
+        showBubble(entry, 6200);
+      } else {
+        updateExplorerUI();
+      }
+    }
+
+    function resetIdleTimer() {
+      clearTimeout(idleSleepTimer);
+      if (stage.getAttribute('data-emote') === 'sleep') {
+        setEmote('wave', '👋');
+      }
+      idleSleepTimer = setTimeout(() => {
+        if (!isDismissed && !lightbox.classList.contains('open')) {
+          showBubble({
+            emote: 'sleep',
+            mood: 'tux.sh · zZz...',
+            fx: '💤',
+            text: "Psst... still there? Click 'Next section' before I snooze!"
+          }, 5500);
+        }
+      }, 19000);
+    }
+
+    // Track active section on scroll
+    let scrollTicking = false;
+    function detectActiveSection() {
+      const marker = window.innerHeight * 0.42;
+      let active = 'home';
+      for (const sec of sections) {
+        const el = document.getElementById(sec.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= marker && rect.bottom >= 80) {
+          active = sec.id;
+        }
+      }
+      if (active !== currentSectionId) {
+        reactToSection(active, true);
+        const wp = pickWaypointForSection(active);
+        moveTuxTo(wp.x, wp.y, 1900);
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      resetIdleTimer();
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        detectActiveSection();
+        scrollTicking = false;
+      });
+    }, { passive: true });
+
+    // Random autonomous roaming every few seconds
+    function scheduleRoam() {
+      clearTimeout(roamTimer);
+      const delay = 6500 + Math.random() * 4500;
+      roamTimer = setTimeout(() => {
+        if (!isDismissed && !isDraggingBot && !lightbox.classList.contains('open') && !stage.matches(':hover')) {
+          const wp = pickWaypointForSection(currentSectionId);
+          moveTuxTo(wp.x, wp.y, 2300);
+          if (Math.random() < 0.55) {
+            const lines = sectionScript[currentSectionId] || sectionScript.home;
+            const entry = lines[Math.floor(Math.random() * lines.length)];
+            showBubble(entry, 5200);
+          } else {
+            const idleEmotes = ['wink', 'cool', 'wave', 'happy'];
+            setEmote(idleEmotes[Math.floor(Math.random() * idleEmotes.length)]);
+          }
+        }
+        scheduleRoam();
+      }, delay);
+    }
+
+    // Eye tracking toward cursor
+    window.addEventListener('pointermove', (e) => {
+      resetIdleTimer();
+      if (isDraggingBot) {
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (Math.hypot(dx, dy) > 5) dragMovedBot = true;
+        if (dragMovedBot) {
+          const clamped = clampPos(startPosX + dx, startPosY + dy);
+          posX = clamped.x;
+          posY = clamped.y;
+          updateAlignment(posX);
+          stage.style.transform = `translate3d(${Math.round(posX)}px, ${Math.round(posY)}px, 0)`;
+        }
+        return;
+      }
+      if (!pupils || prefersReduced || isDismissed) return;
+      const rect = bot.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height * 0.32;
+      const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
+      const facingFlip = stage.classList.contains('face-left') ? -1 : 1;
+      const ox = Math.cos(angle) * 1.9 * facingFlip;
+      const oy = Math.sin(angle) * 1.6;
+      pupils.style.transform = `translate(${ox.toFixed(2)}px, ${oy.toFixed(2)}px)`;
+    }, { passive: true });
+
+    // Drag or click Tux for funny reactions
+    bot.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      isDraggingBot = true;
+      dragMovedBot = false;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      startPosX = posX;
+      startPosY = posY;
+      stage.classList.add('is-dragging');
+      stage.classList.remove('is-walking');
+    });
+    window.addEventListener('pointerup', () => {
+      if (!isDraggingBot) return;
+      isDraggingBot = false;
+      stage.classList.remove('is-dragging');
+      setTimeout(() => { dragMovedBot = false; }, 60);
+    });
+
+    bot.addEventListener('click', () => {
+      if (dragMovedBot) return;
+      resetIdleTimer();
+      const quip = boopQuips[boopIndex % boopQuips.length];
+      boopIndex++;
+      showBubble(quip, 6000);
+    });
+
+    stage.addEventListener('mouseenter', () => {
+      clearTimeout(bubbleHideTimer);
+      bubble.classList.add('is-open');
+    });
+    stage.addEventListener('mouseleave', () => {
+      bubbleHideTimer = setTimeout(() => {
+        bubble.classList.remove('is-open');
+      }, 3600);
+    });
+
+    bubbleClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      bubble.classList.remove('is-open');
+    });
+
+    exploreBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetId = exploreBtn.dataset.target || 'about';
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        setEmote('jump', '🚀');
+        targetEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+      }
+    });
+
+    hideBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isDismissed = true;
+      stage.classList.add('is-hidden');
+      recallBtn.classList.add('is-visible');
+      clearTimeout(roamTimer);
+      clearTimeout(idleSleepTimer);
+    });
+
+    recallBtn.addEventListener('click', () => {
+      isDismissed = false;
+      recallBtn.classList.remove('is-visible');
+      stage.classList.remove('is-hidden');
+      const wp = pickWaypointForSection(currentSectionId);
+      moveTuxTo(wp.x, wp.y, 1200);
+      showBubble({ emote: 'wave', mood: 'tux.sh · back!', fx: '🐧', text: "Miss me? Let's keep exploring!" }, 5000);
+      scheduleRoam();
+      resetIdleTimer();
+    });
+
+    // Keep Tux quiet while certificate lightbox is open
+    const lbObserver = new MutationObserver(() => {
+      if (lightbox.classList.contains('open')) {
+        bubble.classList.remove('is-open');
+      }
+    });
+    lbObserver.observe(lightbox, { attributes: true, attributeFilter: ['class'] });
+
+    window.addEventListener('resize', () => {
+      if (isDismissed) return;
+      const clamped = clampPos(posX, posY);
+      posX = clamped.x;
+      posY = clamped.y;
+      updateAlignment(posX);
+      stage.style.transform = `translate3d(${Math.round(posX)}px, ${Math.round(posY)}px, 0)`;
+    });
+
+    // Initial placement & friendly greeting
+    const initPos = clampPos(window.innerWidth - 108, window.innerHeight - 114);
+    posX = initPos.x;
+    posY = initPos.y;
+    updateAlignment(posX);
+    stage.style.transform = `translate3d(${Math.round(posX)}px, ${Math.round(posY)}px, 0)`;
+    setTimeout(() => {
+      if (!isDismissed) showBubble(sectionScript.home[0], 6500);
+    }, 900);
+    scheduleRoam();
+    resetIdleTimer();
+  })();
 </script>
 
 </body>
